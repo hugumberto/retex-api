@@ -83,6 +83,8 @@ export const systemParameterSchema = new EntitySchema<SystemParameter>({
     zoneUpcyclingCapacityKg: { type: 'integer', nullable: false, default: 500, name: 'zone_upcycling_capacity_kg' },
     zoneRecyclingCapacityKg: { type: 'integer', nullable: false, default: 2000, name: 'zone_recycling_capacity_kg' },
     triageTargetPerHour: { type: 'integer', nullable: false, default: 40, name: 'triage_target_per_hour' },
+    reportAgentDailyLimitPerUser: { type: 'integer', nullable: false, default: 20, name: 'report_agent_daily_limit_per_user' },
+    reportAgentDailyLimitPerCompany: { type: 'integer', nullable: false, default: 100, name: 'report_agent_daily_limit_per_company' },
     ...BaseTimestampColumns,
   },
 });

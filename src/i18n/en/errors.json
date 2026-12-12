@@ -143,5 +143,11 @@
     "notFound": "Outbound not found.",
     "notScheduled": "This outbound is already closed.",
     "invalidUnits": "Some lots are inactive or already in another outbound."
+  },
+  "report": {
+    "unavailable": "The report agent is not available at the moment",
+    "dailyLimit": "You have reached the daily limit of {limit} reports. Please try again tomorrow",
+    "companyDailyLimit": "Your company has reached the daily limit of {limit} reports. Please try again tomorrow",
+    "notFound": "Report not found"
   }
 }

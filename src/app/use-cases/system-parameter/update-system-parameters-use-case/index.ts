@@ -39,6 +39,8 @@ export class UpdateSystemParametersUseCase
       'zoneUpcyclingCapacityKg',
       'zoneRecyclingCapacityKg',
       'triageTargetPerHour',
+      'reportAgentDailyLimitPerUser',
+      'reportAgentDailyLimitPerCompany',
     ] as const) {
       if (param[key] !== undefined) {
         (optional as Record<string, unknown>)[key] = param[key];

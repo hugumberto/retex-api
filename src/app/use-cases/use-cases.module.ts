@@ -19,6 +19,7 @@ import { TEST_ZONE_USE_CASES } from './test-zone';
 import { ITEM_USE_CASES } from './item/item.use-cases';
 import { COLLECTION_REQUEST_USE_CASES } from './collection-request';
 import { COLLECTION_REQUEST_BAG_USE_CASES } from './collection-request-bag';
+import { REPORT_USE_CASES } from './report';
 import { ROUTE_USE_CASES } from './route';
 import { STORAGE_UNIT_USE_CASES } from './storage-unit';
 import { SYSTEM_PARAMETER_USE_CASES } from './system-parameter';
@@ -52,6 +53,7 @@ export class UseCasesModule {
       ...CONTACT_USE_CASES,
       ...DASHBOARD_USE_CASES,
       ...EMAIL_LOG_USE_CASES,
+      ...REPORT_USE_CASES,
     ];
 
     return {

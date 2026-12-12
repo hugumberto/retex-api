@@ -30,6 +30,7 @@ import {
 } from './infrastructure/data/typeorm/company/company.repository';
 import { EmailLogRepository } from './infrastructure/data/typeorm/email-log/email-log.repository';
 import { ItemRepository } from './infrastructure/data/typeorm/item/item.repository';
+import { ReportRunRepository } from './infrastructure/data/typeorm/report/report-run.repository';
 import { CollectionRequestRepository } from './infrastructure/data/typeorm/collection-request/collection-request.repository';
 import { CollectionRequestBagRepository } from './infrastructure/data/typeorm/collection-request-bag/collection-request-bag.repository';
 import { RouteRepository } from './infrastructure/data/typeorm/route/route.repository';
@@ -43,6 +44,7 @@ import { UserRepository } from './infrastructure/data/typeorm/user/user.reposito
 import { EmailModule } from './infrastructure/services/email/email.module';
 import { EmailService } from './infrastructure/services/email/email.service';
 import { GeocodingService } from './infrastructure/services/geocoding/geocoding.service';
+import { AnthropicReportModelClient } from './infrastructure/services/report-model/anthropic-report-model.client';
 import { LocalStorageModule } from './infrastructure/services/local-storage/local-storage.module';
 import { LocalStorageService } from './infrastructure/services/local-storage/local-storage.service';
 import { SanitizationService } from './infrastructure/services/sanitization/sanitization.service';
@@ -80,6 +82,7 @@ export class AppModule {
         companyRepository: CompanyRepository,
         companyProfileRepository: CompanyProfileRepository,
         companyMemberRepository: CompanyMemberRepository,
+        reportRunRepository: ReportRunRepository,
         unitOfWork: TypeORMUnitOfWork,
         imports: [AppTypeORMModule],
       }),
@@ -88,6 +91,7 @@ export class AppModule {
         localStorageService: LocalStorageService,
         emailService: EmailService,
         geocodingService: GeocodingService,
+        reportModelClient: AnthropicReportModelClient,
         imports: [LocalStorageModule, EmailModule],
       }),
       ApiModule,

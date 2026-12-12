@@ -3,6 +3,7 @@ import { CompanyContextService } from './company-context/company-context.service
 import { CryptoService } from './crypto/crypto.service';
 import { IEmailService } from './interfaces/email.interface';
 import { IGeocodingService } from './interfaces/geocoding.interface';
+import { IReportModelClient } from './interfaces/report-model.interface';
 import { ISanitizationService } from './interfaces/sanitization.interface';
 import { ILocalStorageService } from './local-storage/local-storage.service';
 import { SERVICE_TOKENS } from './tokens';
@@ -12,6 +13,7 @@ export interface ServicesModuleOptions {
   localStorageService: Type<ILocalStorageService>;
   emailService: Type<IEmailService>;
   geocodingService: Type<IGeocodingService>;
+  reportModelClient: Type<IReportModelClient>;
   imports?: Array<
     Type<any> | DynamicModule | Promise<DynamicModule> | ForwardReference
   >;
@@ -43,6 +45,10 @@ export class ServicesModule {
         {
           provide: SERVICE_TOKENS.GEOCODING_SERVICE,
           useClass: options.geocodingService,
+        },
+        {
+          provide: SERVICE_TOKENS.REPORT_MODEL_CLIENT,
+          useClass: options.reportModelClient,
         },
         // Classe concreta (não token): depende só do repositório de membros,
         // que vem do DomainModule global.

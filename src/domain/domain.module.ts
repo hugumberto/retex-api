@@ -16,6 +16,7 @@ import { IFaqCategoryRepository } from './faq/faq-category.repository';
 import { IFaqItemRepository } from './faq/faq-item.repository';
 import { IUnitOfWork } from './interfaces/unit-of-work.interface';
 import { IItemRepository } from './item/item.repository';
+import { IReportRunRepository } from './report/report-run.repository';
 import { ICollectionRequestRepository } from './collection-request/collection-request.repository';
 import { ICollectionRequestBagRepository } from './collection-request-bag/collection-request-bag.repository';
 import { IRouteRepository } from './route/route.repository';
@@ -51,6 +52,7 @@ export interface DomainModuleOptions {
   companyRepository: Type<ICompanyRepository>;
   companyProfileRepository: Type<ICompanyProfileRepository>;
   companyMemberRepository: Type<ICompanyMemberRepository>;
+  reportRunRepository: Type<IReportRunRepository>;
   unitOfWork: Type<IUnitOfWork>;
   imports?: Array<
     Type<any> | DynamicModule | Promise<DynamicModule> | ForwardReference
@@ -157,6 +159,10 @@ export class DomainModule {
           useClass: options.companyMemberRepository,
         },
         {
+          provide: DOMAIN_TOKENS.REPORT_RUN_REPOSITORY,
+          useClass: options.reportRunRepository,
+        },
+        {
           provide: DOMAIN_TOKENS.UNIT_OF_WORK,
           useClass: options.unitOfWork,
         },
@@ -253,6 +259,10 @@ export class DomainModule {
         {
           provide: DOMAIN_TOKENS.COMPANY_MEMBER_REPOSITORY,
           useClass: options.companyMemberRepository,
+        },
+        {
+          provide: DOMAIN_TOKENS.REPORT_RUN_REPOSITORY,
+          useClass: options.reportRunRepository,
         },
         {
           provide: DOMAIN_TOKENS.UNIT_OF_WORK,

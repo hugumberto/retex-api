@@ -3,19 +3,17 @@ import {
   DashboardScope,
   ICollectionRequestRepository,
 } from '../../../../domain/collection-request/collection-request.repository';
-import { ENVIRONMENTAL_FACTORS } from '../../../../domain/dashboard/environmental-factors';
 import { IItemRepository } from '../../../../domain/item/item.repository';
 import { DOMAIN_TOKENS } from '../../../../domain/tokens';
+import {
+  DASHBOARD_TREND_MONTHS as TREND_MONTHS,
+  round,
+  toCollectionRequestsStats,
+  toEnvironmentStats,
+} from '../shared/dashboard-blocks';
 import { CompanyContextService } from '../../../services/company-context/company-context.service';
 import { IUseCase } from '../../interfaces/use-case.interface';
 import { ScopedDashboardStatsDto } from './scoped-dashboard-stats.dto';
-
-const TREND_MONTHS = 12;
-
-const round = (value: number, decimals = 2): number => {
-  const factor = 10 ** decimals;
-  return Math.round(value * factor) / factor;
-};
 
 export interface GetScopedDashboardStatsParams {
   userId: string;
@@ -77,9 +75,6 @@ export class GetScopedDashboardStatsUseCase
 
     // Todo o item tem destino: a soma por destino conta todos os itens.
     const totalItems = byDestination.reduce((acc, row) => acc + row.count, 0);
-    const { CO2_KG_PER_KG, WATER_LITERS_PER_KG } = ENVIRONMENTAL_FACTORS;
-    const landfillDivertedKg = totals.totalWeight;
-
     const breakdown = companyContext
       ? await this.buildCompanyBreakdown(companyContext.companyId)
       : undefined;
@@ -89,14 +84,7 @@ export class GetScopedDashboardStatsUseCase
       company: companyContext
         ? { id: companyContext.companyId, name: companyContext.company.name }
         : undefined,
-      collectionRequests: {
-        total: totals.totalCollectionRequests,
-        totalWeightKg: round(totals.totalWeight),
-        totalEstimatedBags: totals.totalEstimatedBags,
-        totalCollectedBags: totals.totalCollectedBags,
-        byStatus,
-        trend,
-      },
+      collectionRequests: toCollectionRequestsStats({ totals, byStatus, trend }),
       triage: {
         totalItems,
         byCondition,
@@ -106,15 +94,7 @@ export class GetScopedDashboardStatsUseCase
         byType,
         byBrand,
       },
-      environment: {
-        landfillDivertedKg: round(landfillDivertedKg),
-        co2AvoidedKg: round(landfillDivertedKg * CO2_KG_PER_KG),
-        waterSavedLiters: Math.round(landfillDivertedKg * WATER_LITERS_PER_KG),
-        factors: {
-          co2KgPerKg: CO2_KG_PER_KG,
-          waterLitersPerKg: WATER_LITERS_PER_KG,
-        },
-      },
+      environment: toEnvironmentStats(totals.totalWeight),
       breakdown,
     };
   }

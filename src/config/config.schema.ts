@@ -26,6 +26,13 @@ export const envSchema = z.object({
   TOMTOM_GEOCODE_URL: z.string().url().optional(),
   // Link do questionário de satisfação (Google Forms). Opcional: sem ela usa o default do código.
   SURVEY_FORM_URL: z.string().url().optional(),
+  // Agente de relatórios (Claude API). Sem a key o agente fica indisponível
+  // (o endpoint responde 503); o resto da API não depende dela.
+  ANTHROPIC_API_KEY: z.string().optional(),
+  // Modelo do agente. Por omissão claude-opus-5-5.
+  REPORT_AGENT_MODEL: z.string().optional(),
+  // "false" desliga o agente sem retirar a key.
+  REPORT_AGENT_ENABLED: z.enum(['true', 'false']).optional(),
 });
 
 export function getConfigValidation(env: Record<string, string>) {

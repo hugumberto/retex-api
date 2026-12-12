@@ -143,5 +143,11 @@
     "notFound": "Sortie introuvable.",
     "notScheduled": "Cette sortie est déjà clôturée.",
     "invalidUnits": "Certains lots sont inactifs ou déjà dans une autre sortie."
+  },
+  "report": {
+    "unavailable": "L'agent de rapports n'est pas disponible pour le moment",
+    "dailyLimit": "Vous avez atteint la limite quotidienne de {limit} rapports. Réessayez demain",
+    "companyDailyLimit": "Votre entreprise a atteint la limite quotidienne de {limit} rapports. Réessayez demain",
+    "notFound": "Rapport introuvable"
   }
 }

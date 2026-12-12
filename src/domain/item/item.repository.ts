@@ -17,6 +17,14 @@ export interface ItemBrandCount {
   quantity: number;
 }
 
+/** Peças por freguesia da morada da recolha (`parish` vazio = sem freguesia). */
+export interface ItemParishCount {
+  parish: string;
+  city: string;
+  count: number;
+  quantity: number;
+}
+
 /** Pedido à espera de triagem (ou a meio), para a fila do posto. */
 export interface TriageQueueEntry {
   id: string;
@@ -52,6 +60,8 @@ export interface IItemRepository extends IRepository<Item> {
     scope?: DashboardScope,
   ): Promise<ItemDimensionCount[]>;
   aggregateByBrand(scope?: DashboardScope): Promise<ItemBrandCount[]>;
+  /** Peças por freguesia (e concelho) da morada da recolha, da maior para a menor. */
+  aggregateByParish(scope?: DashboardScope): Promise<ItemParishCount[]>;
   /** Peças (soma das quantidades) lançadas na triagem dentro do intervalo. */
   sumQuantityInRange(range: DateRange): Promise<number>;
 }

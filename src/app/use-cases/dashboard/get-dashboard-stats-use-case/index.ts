@@ -1,5 +1,4 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { ENVIRONMENTAL_FACTORS } from '../../../../domain/dashboard/environmental-factors';
 import { IItemRepository } from '../../../../domain/item/item.repository';
 import { CollectionRequestStatus } from '../../../../domain/collection-request/collection-request.entity';
 import { ICollectionRequestRepository } from '../../../../domain/collection-request/collection-request.repository';
@@ -10,14 +9,13 @@ import { IUserRepository } from '../../../../domain/user/user.repository';
 import { IUseCase } from '../../interfaces/use-case.interface';
 import { DashboardStatsDto, GetDashboardStatsDto } from './dashboard-stats.dto';
 import { DashboardScope } from '../../../../domain/collection-request/collection-request.repository';
+import {
+  DASHBOARD_TREND_MONTHS as TREND_MONTHS,
+  toCollectionRequestsStats,
+  toEnvironmentStats,
+} from '../shared/dashboard-blocks';
 
-const TREND_MONTHS = 12;
-const OUT_OF_ZONE_TOP_CITIES = 10;
-
-const round = (value: number, decimals = 2): number => {
-  const factor = 10 ** decimals;
-  return Math.round(value * factor) / factor;
-};
+export const OUT_OF_ZONE_TOP_CITIES = 10;
 
 @Injectable()
 export class GetDashboardStatsUseCase
@@ -79,19 +77,8 @@ export class GetDashboardStatsUseCase
       byStatus.find((row) => row.status === CollectionRequestStatus.OUT_OF_ZONE)?.count ??
       0;
 
-    const { CO2_KG_PER_KG, WATER_LITERS_PER_KG } = ENVIRONMENTAL_FACTORS;
-    const landfillDivertedKg = totals.totalWeight;
-
     return {
-      collectionRequests: {
-        total: totals.totalCollectionRequests,
-        totalWeightKg: round(totals.totalWeight),
-        totalEstimatedBags: totals.totalEstimatedBags,
-        totalCollectedBags: totals.totalCollectedBags,
-        byStatus,
-        trend,
-        byCity: byCity.map((row) => ({ ...row, weightKg: round(row.weightKg) })),
-      },
+      collectionRequests: toCollectionRequestsStats({ totals, byStatus, trend, byCity }),
       triage: {
         totalItems,
         byCondition,
@@ -101,15 +88,7 @@ export class GetDashboardStatsUseCase
         byType,
         byBrand,
       },
-      environment: {
-        landfillDivertedKg: round(landfillDivertedKg),
-        co2AvoidedKg: round(landfillDivertedKg * CO2_KG_PER_KG),
-        waterSavedLiters: Math.round(landfillDivertedKg * WATER_LITERS_PER_KG),
-        factors: {
-          co2KgPerKg: CO2_KG_PER_KG,
-          waterLitersPerKg: WATER_LITERS_PER_KG,
-        },
-      },
+      environment: toEnvironmentStats(totals.totalWeight),
       users: {
         total: usersTotal,
         active: usersActive,

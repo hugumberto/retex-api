@@ -112,4 +112,18 @@ export class UpdateSystemParametersDto {
   @Min(1)
   @Max(1000)
   triageTargetPerHour?: number;
+
+  // Agente de relatórios: limite diário de relatórios por utilizador.
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(10000)
+  reportAgentDailyLimitPerUser?: number;
+
+  // Agente de relatórios: limite diário de relatórios por empresa.
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100000)
+  reportAgentDailyLimitPerCompany?: number;
 }

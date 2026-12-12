@@ -41,4 +41,7 @@ export interface SystemParameter extends Entity {
   zoneRecyclingCapacityKg: number
   /** Meta de peças por hora em cada posto de triagem. */
   triageTargetPerHour: number
+  /** Agente de relatórios: relatórios por dia, por utilizador e por empresa. */
+  reportAgentDailyLimitPerUser: number
+  reportAgentDailyLimitPerCompany: number
 }

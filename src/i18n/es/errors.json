@@ -143,5 +143,11 @@
     "notFound": "Salida no encontrada.",
     "notScheduled": "Esta salida ya está cerrada.",
     "invalidUnits": "Hay lotes inactivos o ya en otra salida."
+  },
+  "report": {
+    "unavailable": "El agente de informes no está disponible en este momento",
+    "dailyLimit": "Ha alcanzado el límite diario de {limit} informes. Inténtelo de nuevo mañana",
+    "companyDailyLimit": "Su empresa ha alcanzado el límite diario de {limit} informes. Inténtelo de nuevo mañana",
+    "notFound": "Informe no encontrado"
   }
 }

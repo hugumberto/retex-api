@@ -9,6 +9,7 @@ import { Item } from '../../../../domain/item/item.entity';
 import {
   IItemRepository,
   ItemBrandCount,
+  ItemParishCount,
   ItemDimension,
   ItemDimensionCount,
   TriageQueueEntry,
@@ -240,6 +241,35 @@ export class ItemRepository extends BaseRepository<Item> implements IItemReposit
 
     return rows.map((row) => ({
       brand: row.brand,
+      count: Number(row.count),
+      quantity: Number(row.quantity),
+    }));
+  }
+
+  async aggregateByParish(scope?: DashboardScope): Promise<ItemParishCount[]> {
+    const repository = await this.getRepository();
+    // Aliases próprios: o applyScope pode juntar `collectionRequest` à parte.
+    const rows = await this.applyScope(
+      repository
+        .createQueryBuilder('item')
+        .leftJoin('item.collectionRequest', 'parishRequest')
+        .leftJoin('user_address', 'parishAddress', 'parishAddress.id = parishRequest.address_id')
+        // Agrupa sem distinguir maiúsculas ("maia" = "Maia"). Para mostrar, o MIN
+        // com collation "C" escolhe a grafia com maiúscula (A-Z vem antes de a-z).
+        .select('COALESCE(MIN(TRIM(parishAddress.city_division) COLLATE "C"), \'\')', 'parish')
+        .addSelect('COALESCE(MIN(TRIM(parishAddress.city) COLLATE "C"), \'\')', 'city')
+        .addSelect('COUNT(*)', 'count')
+        .addSelect('COALESCE(SUM(item.quantity), 0)', 'quantity'),
+      scope,
+    )
+      .groupBy("LOWER(TRIM(COALESCE(parishAddress.city_division, '')))")
+      .addGroupBy("LOWER(TRIM(COALESCE(parishAddress.city, '')))")
+      .orderBy('quantity', 'DESC')
+      .getRawMany<{ parish: string; city: string; count: string; quantity: string }>();
+
+    return rows.map((row) => ({
+      parish: row.parish,
+      city: row.city,
       count: Number(row.count),
       quantity: Number(row.quantity),
     }));

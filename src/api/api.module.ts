@@ -24,6 +24,7 @@ import { HealthController } from './health/health.controller';
 import { ItemController } from './item/item.controller';
 import { CollectionRequestController } from './collection-request/collection-request.controller';
 import { CollectionRequestBagController } from './collection-request-bag/collection-request-bag.controller';
+import { ReportController } from './report/report.controller';
 import { RouteController } from './route/route.controller';
 import { StorageUnitController } from './storage-unit/storage-unit.controller';
 import { SystemParameterController } from './system-parameter/system-parameter.controller';
@@ -62,6 +63,7 @@ import { WelcomeController } from './welcome/welcome.controller';
     ContactController,
     DashboardController,
     EmailLogController,
+    ReportController,
   ],
   providers: [
     JwtAuthGuard,

@@ -11,6 +11,7 @@ import { emailLogSchema } from './email-log/email-log.schema';
 import { TEST_DATABASE_CONFIG } from './config/typeorm-test.config';
 import { DATABASE_CONFIG } from './config/typeorm.config';
 import { itemSchema } from './item/item.schema';
+import { reportRunSchema } from './report/report-run.schema';
 import { collectionRequestSchema } from './collection-request/collection-request.schema';
 import { collectionRequestBagSchema } from './collection-request-bag/collection-request-bag.schema';
 import { routeSchema } from './route/route.schema';
@@ -56,6 +57,7 @@ import { userSchema } from './user/user.schema';
       companySchema,
       companyProfileSchema,
       companyMemberSchema,
+      reportRunSchema,
     ]),
   ],
   exports: [TypeOrmModule],
